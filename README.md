@@ -6,6 +6,42 @@ La aplicación se desplegó y validó en Railway. Se comprobaron manualmente el 
 
 Formulario de contacto responsive que simula un bloque HTML reutilizable de Elementor. Su objetivo es recibir consultas, validarlas en el navegador y en PHP y guardarlas en MySQL. La aplicación funciona de forma independiente de WordPress y Elementor.
 
+## Inicio rápido con Docker
+
+Necesitas Git y Docker Desktop con contenedores Linux o Docker Engine con Docker Compose. Inicia el motor local y comprueba que Compose admita `up --wait-timeout` y `config --format json`. La primera instalación requiere acceso a Internet. Docker proporciona PHP, Apache y MySQL.
+
+### Windows PowerShell 5.1 o PowerShell 7
+
+```powershell
+git clone https://github.com/ravitdev/leasein-contact-form.git
+cd leasein-contact-form
+.\scripts\setup.ps1
+```
+
+Si la política de ejecución bloquea el script, revisa su contenido y, si tu equipo lo permite, ejecútalo en un proceso temporal. El siguiente comando no cambia la política permanente.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+```
+
+### Linux o macOS con Bash
+
+```bash
+git clone https://github.com/ravitdev/leasein-contact-form.git
+cd leasein-contact-form
+bash scripts/setup.sh
+```
+
+### Qué esperar
+
+El instalador crea `.env` en la raíz a partir de `.env.example`. Un contenedor temporal sin red utiliza `random_bytes(32)` de PHP para generar dos contraseñas locales distintas de 64 caracteres hexadecimales. El instalador valida Compose, construye la aplicación, espera a MySQL, asegura que exista la tabla y comprueba ambas páginas sin enviar contactos.
+
+Al ver **Instalación completada correctamente**, abre el [formulario](http://localhost:8081/) o el [healthcheck](http://localhost:8081/api/health.php). El segundo debe responder con HTTP 200 y `{"ok":true}`. Si necesitas otro puerto, cambia `APP_PORT` en `.env` y repite el script. También puedes copiar la plantilla y configurar solo el puerto antes del primer inicio.
+
+**Conserva el archivo `.env` junto con el volumen MySQL y mantenlo privado.** Puedes repetir el script con los servicios activos o detenidos. Conserva la configuración completa y solo rellena valores ausentes en una instalación sin volumen previo. Si ya existe el volumen y faltan credenciales, recupera el archivo original antes de continuar. Generar contraseñas nuevas no cambia las cuentas de MySQL.
+
+Para el uso diario, desde la raíz del proyecto, ejecuta `docker compose down` para detener y retirar los contenedores conservando los datos, y `docker compose up -d --wait` para volver a iniciarlos.
+
 ## Funcionalidades
 
 - Tarjeta centrada con nombre, email y mensaje obligatorios, etiquetas visibles y navegación por teclado.
@@ -14,11 +50,11 @@ Formulario de contacto responsive que simula un bloque HTML reutilizable de Elem
 - Envío asíncrono con bloqueo de envíos simultáneos. Los errores conservan el contenido. La confirmación en verde y el reinicio de los campos requieren que la API confirme la inserción.
 - Registro de varias consultas por correo, con fecha generada por MySQL.
 
-## Instalación local con Docker
+## Instalación manual paso a paso
 
 ### 1. Comprobar los requisitos
 
-Instala Git y Docker Desktop con contenedores Linux o Docker Engine con el complemento Docker Compose. Inicia Docker y comprueba que los siguientes comandos respondan. La primera construcción requiere acceso a Internet. Docker proporciona PHP, Apache, las extensiones y MySQL.
+Esta alternativa permite configurar las credenciales manualmente. Con los requisitos del inicio rápido instalados, comprueba que los siguientes comandos respondan.
 
 ```sh
 git --version
@@ -119,6 +155,7 @@ La imagen de MySQL aplica `database/schema.sql` y crea el usuario y la base solo
 | Síntoma | Qué revisar |
 | --- | --- |
 | Docker no responde o falta `--wait` | Inicia el motor de contenedores Linux y comprueba las versiones de Docker y Compose. |
+| El instalador detecta otra configuración | Usa un contexto Docker local y las claves de `.env.example`. Quita de la sesión las variables de MySQL o Railway que puedan interferir. Si otra copia usa el mismo proyecto, elige una carpeta con un nombre distinto para la instalación nueva. |
 | Compose indica que falta una variable | Comprueba que `.env` esté junto a `compose.yaml`, sin extensión adicional y con ambas contraseñas completas. Repite `docker compose config --quiet`. |
 | El puerto está ocupado | Ajusta `APP_PORT` en `.env`, ejecuta `docker compose up -d --wait` y utiliza el nuevo puerto. |
 | MySQL aparece como `unhealthy` o responde `Access denied` | Consulta `docker compose logs db`. Si reutilizas un volumen, comprueba que las credenciales correspondan a las cuentas originales. |
@@ -145,6 +182,7 @@ El navegador envía JSON al servicio `app`. Apache sirve únicamente `public/` y
 | `src/ContactValidator.php`, `src/Database.php` | Validación del servidor y conexión PDO. |
 | `database/schema.sql`, `database/init.php` | Definición e inicialización idempotente de la tabla. |
 | `Dockerfile`, `docker/site.conf`, `compose.yaml` | Imagen de la aplicación, configuración de Apache y servicios locales. |
+| `scripts/setup.ps1`, `scripts/setup.sh`, `scripts/local-env.php` | Instalación local y comprobaciones compartidas de credenciales y configuración dentro de Docker. |
 | `tests/api.php` | Pruebas de integración HTTP y MySQL. |
 
 La tabla `contactos` contiene `id` BIGINT UNSIGNED autoincremental como clave primaria, `nombre` VARCHAR(100), `email` VARCHAR(254), `mensaje` TEXT y `fecha_envio` TIMESTAMP con valor predeterminado CURRENT_TIMESTAMP. Todos los campos son obligatorios y el correo admite repeticiones.
