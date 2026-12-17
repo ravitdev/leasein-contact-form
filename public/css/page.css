@@ -1,0 +1,33 @@
+.contact-page {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #eef2f7;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+.contact-page > header {
+    display: flex;
+    align-items: center;
+    padding: 16px clamp(18px, 4vw, 64px);
+    background: white;
+    border-bottom: 1px solid #d2dce8;
+    color: #334362;
+    font-size: 18px;
+}
+.contact-page > header strong {
+    color: #081338;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+    border-right: 1px solid #95a4bc;
+    padding-right: 22px;
+    margin-right: 22px;
+}
+.contact-page > main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(18px, 4vw, 48px) 12px;
+}
