@@ -17,7 +17,7 @@
         hint.id = prefix + '-hint';
 
         function updateCount() {
-            counter.textContent = Array.from(message.value).length + ' / ' + message.dataset.limit;
+            counter.textContent = Array.from(message.value.trim()).length + ' / ' + message.dataset.limit;
         }
 
         function hideHint() {
