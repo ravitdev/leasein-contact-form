@@ -161,7 +161,9 @@ Envía `POST /api/contacto.php` con `Content-Type: application/json` y un objeto
 }
 ```
 
-Los tres valores deben ser cadenas obligatorias. Tras quitar espacios exteriores, los límites son 100, 254 y 2000 puntos de código Unicode, respectivamente. El contador refleja el texto en edición antes del recorte. Permite corregir excesos sin truncar el texto pegado. PHP comprueba el correo con `FILTER_VALIDATE_EMAIL`. El campo opcional `website` debe estar vacío si se envía.
+Los tres valores deben ser cadenas obligatorias. Tras quitar espacios exteriores, los límites son 100, 254 y 2000 puntos de código Unicode, respectivamente. PHP comprueba el correo con `FILTER_VALIDATE_EMAIL`. El campo opcional `website` debe estar vacío si se envía.
+
+El contador muestra en tiempo real los puntos de código Unicode del mensaje normalizado. Al igual que la validación y el envío, ignora los espacios y saltos de línea de los extremos y cuenta los interiores. Si se supera el límite, el formulario permite corregir el mensaje sin recortar el texto escrito o pegado.
 
 | HTTP | Resultado |
 | --- | --- |
