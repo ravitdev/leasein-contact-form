@@ -1,0 +1,122 @@
+.leasein-contact, .leasein-contact * { box-sizing: border-box; }
+.leasein-contact {
+    --muted: #50607a;
+    --danger: #b42318;
+    container-type: inline-size;
+    width: min(100%, 480px);
+    padding: clamp(18px, 5vw, 34px);
+    background: white;
+    color: #081338;
+    font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+    border: 1px solid #d2dce8;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px #15385a0a, 0 2px 4px #15385a06;
+}
+.leasein-contact :is(h1, h2) {
+    font-size: clamp(28px, 7.8cqi, 34px);
+    line-height: 1.2;
+    margin: 0 0 5px;
+    letter-spacing: -.035em;
+}
+.leasein-contact p { margin: 0; color: var(--muted); }
+.leasein-contact .field { margin-top: 20px; }
+.leasein-contact label { display: block; font-weight: 650; }
+.leasein-contact :is(input:not([hidden]), textarea) {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 13px;
+    color: inherit;
+    font: 400 16px/1.45 "Segoe UI", system-ui, sans-serif;
+    background: white;
+    border: 1px solid #95a4bc;
+    border-radius: 9px;
+}
+.leasein-contact textarea { resize: vertical; min-height: 116px; }
+.leasein-contact ::placeholder { color: #5d6f89; opacity: 1; }
+.leasein-contact :is(input, textarea, button):focus {
+    outline: 2px solid #007d90;
+    outline-offset: 2px;
+}
+.leasein-contact [aria-invalid="true"]:is(input, textarea) {
+    border-color: var(--danger);
+    background: #fff8f7;
+}
+.leasein-contact .error, .leasein-contact .result.error { color: var(--danger); }
+.leasein-contact .error:not(:empty), .leasein-contact .counter {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+}
+.leasein-contact .details, .leasein-contact .message-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+.leasein-contact .counter { color: var(--muted); white-space: nowrap; }
+.leasein-contact .message-title { align-items: center; flex-wrap: wrap; }
+.leasein-contact svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.leasein-contact .hint {
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 5px;
+    padding: 5px 9px;
+    background: #fff3d9;
+    border: 1px solid #edb64d;
+    color: #603500;
+    border-radius: 7px;
+    box-shadow: 0 3px 6px #70440012;
+    font-size: 13px;
+    font-weight: 500;
+    margin-left: auto;
+    top: -4px;
+}
+.leasein-contact .hint::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    right: 28px;
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    border: solid #edb64d;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+}
+.leasein-contact .hint.visible { visibility: visible; }
+.leasein-contact button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 13px;
+    border: 0;
+    border-radius: 9px;
+    color: white;
+    background: #006461;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 650;
+    cursor: pointer;
+}
+.leasein-contact button:enabled:hover { background: #004e4b; }
+.leasein-contact button:disabled { cursor: wait; background: #476769; }
+.leasein-contact .result:not(:empty) {
+    text-align: center;
+    margin-top: 14px;
+    color: #006461;
+    font-weight: 600;
+}
