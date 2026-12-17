@@ -1,5 +1,9 @@
 # Leasein Contact Form
 
+**[Abrir el formulario en producción](https://leasein-contact-form.up.railway.app/)** · [Consultar el healthcheck público](https://leasein-contact-form.up.railway.app/api/health.php)
+
+La aplicación se desplegó y validó en Railway. Se comprobaron manualmente el healthcheck, el envío del formulario y el registro de los contactos en la base de datos MySQL de producción.
+
 Formulario de contacto responsive que simula un bloque HTML reutilizable de Elementor. Su objetivo es recibir consultas, validarlas en el navegador y en PHP y guardarlas en MySQL. La aplicación funciona de forma independiente de WordPress y Elementor.
 
 ## Funcionalidades
